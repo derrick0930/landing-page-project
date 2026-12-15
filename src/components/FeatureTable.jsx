@@ -3,7 +3,8 @@ import { BadgeCheck } from 'lucide-react';
 import { modulFitur } from '../data/content.js';
 import { StatusBadge, Bar, persenOf, STATUS } from './Status.jsx';
 import { Tutorial, Docs } from './Tutorial.jsx';
-import { modulShot, featureHash, APP_URL, featureTutorial, hiddenModul, hiddenFitur } from '../data/links.js';
+import { modulShot, featureHash, APP_URL, hiddenModul, hiddenFitur } from '../data/links.js';
+import { tutorials } from '../data/panduan.js';
 
 const FILTERS = [['semua', 'Semua'], ['selesai', 'Selesai'], ['progress', 'Sedang Dikerjakan'], ['rencana', 'Direncanakan']];
 
@@ -69,7 +70,7 @@ export function FeatureTable() {
                     counter += 1;
                     const p = persenOf(f);
                     const shot = featureHash[f.nama] ? { href: `${APP_URL}#${featureHash[f.nama]}`, title: 'Buka fitur di aplikasi' } : modulShot[m.kode];
-                    const tut = featureTutorial[f.nama];
+                    const tut = tutorials[f.nama];
                     return (
                       <tr key={f.nama}>
                         <td className="center">{counter}</td>
@@ -78,7 +79,7 @@ export function FeatureTable() {
                             <BadgeCheck size={16} className="verified" aria-label="Terverifikasi selesai" />
                           )}{' '}
                           {shot ? <Docs href={shot.href} title={shot.title}>{f.nama}</Docs> : f.nama}
-                          {tut && <Tutorial id={tut} title={f.nama} />}
+                          {tut && <Tutorial guide={tut} title={tut.judul} />}
                         </td>
                         <td>{f.deskripsi}</td>
                         <td><StatusBadge status={f.status} /></td>

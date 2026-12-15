@@ -17,3 +17,6 @@ Semua konten ada di **`src/data/content.js`**:
 - `hasilAkhir.screenshots` : taruh gambar di `public/screenshots/`, lalu isi `gambar: '/screenshots/nama.png'`
 
 Persentase total, jumlah fitur selesai, dan progress per modul dihitung otomatis.
+
+## Panduan pembeli & tombol Tutorial
+Konten panduan ada di **`src/data/panduan.js`**. Tombol Tutorial hanya untuk 6 proses (checkout, pembayaran, unggah bukti transfer, pesanan terjadwal, pelacakan pesanan, chat driver). Isi `videoId` pada tiap panduan hanya dengan ID YouTube yang sudah Anda periksa sendiri; bila kosong, tombol menampilkan langkah tertulis.

@@ -89,29 +89,5 @@ export const modulShot = Object.fromEntries(
   Object.entries(modulHash).map(([k, h]) => [k, { href: `${APP_URL}#${h}`, title: 'Buka fitur di aplikasi' }])
 );
 
-export const featureTutorial = {
-  'Peta interaktif stand PKL': 'DP1SJ9FbM7o',
-  'Filter shift, kategori, dan pencarian': 'KK4jYgZgE0k',
-  'Registrasi & login multi-role': '4peykAfuhO0',
-  'Upgrade pembeli menjadi pedagang': 'PlqCsr27P4I',
-  'Pendaftaran mitra driver': 'eyKtF7gbxSQ',
-  'Kelola stand': 'FE4-N3ETMlE',
-  'Kelola menu & stok': '03Ap-2QoFpI',
-  'Pengaturan toko': 'fcMtx0eonTg',
-  'Persetujuan pesanan terjadwal & refund': 'GT-qRMXPgMI',
-  'Checkout ambil sendiri / antar': 'uzHmOXnACuo',
-  'Pembayaran transfer, QRIS, dan COD': 'UfU0_1Uof0E',
-  'Unggah bukti transfer': 'AzZCuqmq4DQ',
-  'Pesanan terjadwal': '2Vk_gCaRa1o',
-  'Riwayat & pelacakan pesanan': '_cWxu1LUoEk',
-  'Live chat pembeli dan driver': 'j0kysp7Q_Iw',
-  'Dashboard driver & status online': 'iT1wvTS6Q98',
-  'Daftar orderan & klaim pesanan': 'gdDHTMuwhCE',
-  'Navigasi rute pengantaran': 'UiniisrsAso',
-  'Persetujuan pedagang, stand, dan driver': 'relnQI5k4e8',
-  'Data pengguna & akun': 'cWI9MFDMpgo',
-  'Laporan, statistik, dan ekspor data': 'gwVmpY5Wh-w',
-};
-
 export const hiddenModul = ['G'];
 export const hiddenFitur = ['Notifikasi toast & suara', 'Banner status verifikasi', 'Status buka/tutup otomatis'];

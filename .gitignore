@@ -1,4 +1,7 @@
 node_modules/
+<<<<<<< HEAD
 dist/
 .env
 .env.local
+=======
+>>>>>>> aed88ef1677622519f53baa9f2ed059af2b00053

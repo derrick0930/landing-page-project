@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BadgeCheck, ExternalLink, Github, Menu, X, ListChecks, Image } from 'lucide-react';
+import { BadgeCheck, ExternalLink, Github, Menu, X, ListChecks, Image, Bug } from 'lucide-react';
 import {
   meta, statistikKode, latarBelakang, tujuan, stack, peran, modulFitur, alurPesanan, alurApproval,
-  tabelDb, struktur, timeline, hasilAkhir, akunDemo, catatan,
+  tabelDb, struktur, timeline, hasilAkhir, akunDemo, catatan, statusBug,
 } from './data/content.js';
 import { Section } from './components/Section.jsx';
 import { FeatureTable } from './components/FeatureTable.jsx';
 import { StatusBadge, Bar, persenOf } from './components/Status.jsx';
-import { Docs } from './components/Tutorial.jsx';
+import { Docs, Tutorial } from './components/Tutorial.jsx';
+import { Flowchart } from './components/Flowchart.jsx';
+import { flowApproval, flowPesanan } from './data/flow.js';
+import { tutorials, cariStand, metodePengambilan, statusPembeli, jikaDitolak } from './data/panduan.js';
 import { hiddenModul, stackLinks, peranLinks, strukturLinks, luaranLinks, timelineAnchor, resources } from './data/links.js';
 
 const NAV = [
@@ -15,6 +18,7 @@ const NAV = [
   ['pendahuluan', 'Pendahuluan'],
   ['teknologi', 'Teknologi'],
   ['peran', 'Peran Pengguna'],
+  ['panduan', 'Panduan Pembeli'],
   ['fitur', 'Progress per Fitur'],
   ['alur', 'Alur Sistem'],
   ['timeline', 'Timeline'],
@@ -58,6 +62,7 @@ export function App() {
   const active = useActiveSection();
   useReveal();
 
+  const bugPersen = timeline.find((t) => t.status === 'progress')?.persen ?? 0;
   const stats = useMemo(() => {
     const all = modulFitur.flatMap((m) => m.fitur);
     const selesai = all.filter((f) => f.status === 'selesai').length;
@@ -166,6 +171,21 @@ export function App() {
                 <tbody><tr>{statistikKode.filter((s) => !s.label.includes('Tabel')).map((s) => <td key={s.label} className="center strong">{s.nilai}</td>)}</tr></tbody>
               </table>
             </div>
+
+            {statusBug.aktif && (
+              <>
+                <h3>1.3 Status Pengujian & Perbaikan Bug</h3>
+                <div className="bug-box">
+                  <Bug size={22} aria-hidden="true" />
+                  <div>
+                    <strong>{statusBug.judul}</strong>
+                    <p>{statusBug.isi}</p>
+                    <div className="pct"><Bar value={bugPersen} status="progress" /><span>{bugPersen}%</span></div>
+                    <ul className="num" style={{ marginTop: 10 }}>{statusBug.fokus.map((f) => <li key={f}>{f}</li>)}</ul>
+                  </div>
+                </div>
+              </>
+            )}
           </Section>
         </div>
 
@@ -211,9 +231,72 @@ export function App() {
           </Section>
         </div>
 
+        {/* ------------------------ 5. PANDUAN PEMBELI ------------------------ */}
+        <div className="paper">
+          <Section id="panduan" no="5" title="Panduan Pembeli">
+            <p>
+              Ringkasan cara memakai SIGAP PKL Tuban untuk pembeli. Tombol <b>Tutorial</b> membuka video beserta ringkasan tertulisnya, tersedia pada proses yang memiliki beberapa tahap. Video belum tersedia karena aplikasi masih dalam tahap perbaikan bug.
+            </p>
+
+            <h3>5.1 Mencari Stand, Melihat Detail, dan Menu</h3>
+            <div className="info-grid">
+              {cariStand.map((c) => (
+                <div key={c.judul} className="info-card">
+                  <strong>{c.judul}</strong>
+                  <p>{c.isi}</p>
+                </div>
+              ))}
+            </div>
+
+            <h3>5.2 Ambil Sendiri atau Antar</h3>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead><tr><th>Metode</th><th>Cara</th><th>Biaya</th><th>Perlu diketahui</th></tr></thead>
+                <tbody>
+                  {metodePengambilan.map((m) => (
+                    <tr key={m.metode}><td className="strong">{m.metode}</td><td>{m.cara}</td><td>{m.biaya}</td><td>{m.catatan}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h3>5.3 Memahami Status Pesanan</h3>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead><tr><th style={{ width: 44 }}>No</th><th>Status</th><th>Artinya</th><th>Yang perlu Anda lakukan</th></tr></thead>
+                <tbody>
+                  {statusPembeli.map((s, i) => (
+                    <tr key={s.status}><td className="center">{i + 1}</td><td className="strong">{s.label}</td><td>{s.arti}</td><td>{s.anda}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <h3>5.4 Jika Pesanan Ditolak atau Dibatalkan</h3>
+            <ol className="steps">{jikaDitolak.map((t) => <li key={t}>{t}</li>)}</ol>
+
+            <h3>5.5 Tutorial Langkah demi Langkah</h3>
+            <div className="table-wrap">
+              <table className="doc-table">
+                <thead><tr><th style={{ width: 44 }}>No</th><th>Proses</th><th>Isi panduan</th><th style={{ width: 150 }}>Video</th></tr></thead>
+                <tbody>
+                  {Object.entries(tutorials).map(([nama, t], i) => (
+                    <tr key={nama}>
+                      <td className="center">{i + 1}</td>
+                      <td className="strong">{t.judul} <Tutorial guide={t} title={t.judul} /></td>
+                      <td>{t.ringkas}</td>
+                      <td>{t.videoId ? 'Tersedia' : <span className="no-vid">Belum memiliki video tutorial</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Section>
+        </div>
+
         {/* ------------------------ 5. FITUR ------------------------ */}
         <div className="paper">
-          <Section id="fitur" no="5" title="Progress per Fitur">
+          <Section id="fitur" no="6" title="Progress per Fitur">
             <p>
               Tabel berikut mencatat status setiap fitur. Fitur yang telah selesai ditandai dengan ikon
               centang terverifikasi <BadgeCheck size={15} className="verified inline" />.
@@ -224,10 +307,12 @@ export function App() {
 
         {/* ------------------------ 6. ALUR ------------------------ */}
         <div className="paper">
-          <Section id="alur" no="6" title="Alur Sistem">
-            <h3>6.1 Alur Persetujuan Admin </h3>
+          <Section id="alur" no="7" title="Alur Sistem">
+            <h3>7.1 Alur Persetujuan Admin </h3>
+            <Flowchart flow={flowApproval} />
             <ol className="steps">{alurApproval.map((t) => <li key={t}>{t}</li>)}</ol>
-            <h3>6.2 Status Pesanan</h3>
+            <h3>7.2 Status Pesanan</h3>
+            <Flowchart flow={flowPesanan} />
             <div className="table-wrap">
               <table className="doc-table">
                 <thead><tr><th style={{ width: 44 }}>No</th><th>Status</th><th>Arti</th></tr></thead>
@@ -243,7 +328,7 @@ export function App() {
 
         {/* ------------------------ 8. TIMELINE ------------------------ */}
         <div className="paper">
-          <Section id="timeline" no="7" title="Timeline Pengerjaan">
+          <Section id="timeline" no="8" title="Timeline Pengerjaan">
             <div className="table-wrap">
               <table className="doc-table">
                 <thead><tr><th style={{ width: 44 }}>No</th><th>Tahap</th><th>Periode</th><th>Luaran</th><th style={{ width: 150 }}>Status</th></tr></thead>
@@ -265,9 +350,9 @@ export function App() {
 
         {/* ------------------------ 9. HASIL AKHIR ------------------------ */}
         <div className="paper">
-          <Section id="hasil" no="8" title="Hasil Akhir">
+          <Section id="hasil" no="9" title="Hasil Akhir">
             <p>{hasilAkhir.ringkasan}</p>
-            <h3>8.1 Luaran Project</h3>
+            <h3>9.1 Luaran Project</h3>
             <div className="table-wrap">
               <table className="doc-table">
                 <thead><tr><th style={{ width: 44 }}>No</th><th>Luaran</th><th style={{ width: 150 }}>Status</th></tr></thead>
@@ -278,7 +363,7 @@ export function App() {
                 </tbody>
               </table>
             </div>
-            <h3>8.2 Tampilan Aplikasi</h3>
+            <h3>9.2 Tampilan Aplikasi</h3>
             <div className="shots">
               {hasilAkhir.screenshots.map((s) => (
                 <figure key={s.judul} className="shot">
@@ -289,7 +374,7 @@ export function App() {
                 </figure>
               ))}
             </div>
-            <h3>8.3 Akun Demo</h3>
+            <h3>9.3 Akun Demo</h3>
             <div className="table-wrap">
               <table className="doc-table">
                 <thead><tr><th>Peran</th><th>Nama Akun</th><th>Kegunaan</th></tr></thead>
@@ -305,7 +390,7 @@ export function App() {
 
         {/* ------------------------ 11. CATATAN ------------------------ */}
         <div className="paper">
-          <Section id="catatan" no="9" title="Catatan & Rencana Pengembangan">
+          <Section id="catatan" no="10" title="Catatan & Rencana Pengembangan">
             <div className="table-wrap">
               <table className="doc-table">
                 <thead><tr><th style={{ width: 44 }}>No</th><th style={{ width: 170 }}>Kategori</th><th>Catatan</th></tr></thead>

@@ -423,5 +423,19 @@ export const akunDemo = [
 export const catatan = [
   { tipe: 'Prioritas tinggi', teks: 'Ganti penyimpanan sandi menjadi hash (atau Supabase Auth) dan batasi RLS per peran sebelum dipakai publik.' },
   { tipe: 'Pengembangan', teks: 'Tambahkan laporan/ekspor data dan verifikasi pembayaran otomatis.' },
+  { tipe: 'Sedang berjalan', teks: 'Pencarian dan perbaikan bug masih berlangsung. Video tutorial belum tersedia dan akan ditambahkan setelah perbaikan selesai.' },
   { tipe: 'Kualitas', teks: 'Tambahkan pengujian otomatis untuk fungsi inti di utils/db.js (jam operasional, validasi slot, penugasan driver).' },
 ];
+
+/* ----------------------------- STATUS BUG ----------------------------- */
+/* Ubah `aktif` ke false bila fase perbaikan bug sudah selesai. `persen` mengikuti tahap timeline. */
+export const statusBug = {
+  aktif: true,
+  judul: 'Masih dalam proses pencarian dan perbaikan bug',
+  isi: 'Seluruh alur utama sudah berfungsi, namun aplikasi masih diuji untuk menemukan bug. Tampilan dan langkah pada panduan dapat berubah seiring perbaikan. Video tutorial akan dibuat setelah fase ini selesai.',
+  fokus: [
+    'Pengujian alur pemesanan, pembayaran, dan pengantaran',
+    'Perapian detail kecil pada tampilan',
+    'Penguatan keamanan: hashing sandi dan pembatasan RLS per peran',
+  ],
+};
